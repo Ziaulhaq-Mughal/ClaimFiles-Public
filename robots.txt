@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://the-claim-files.pages.dev/sitemap.xml
-
-# The Claim Files
