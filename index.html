@@ -220,6 +220,16 @@ footer{border-top:3px double var(--navy);margin-top:3rem;background:var(--paper-
   .next-steps .stamp{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+.yt-nav{background:#c0392b!important;color:#fff!important;border-radius:999px;padding:.32rem .8rem;font-weight:700}
+.yt-nav:hover{background:#a93226!important}
+.watch-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1.4rem 0 .4rem;background:#c0392b;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:.85rem 1.2rem;border-radius:10px}
+.watch-btn:hover{background:#a93226}
+.yt-banner{background:var(--navy,#101c3a);color:#f3ead8;text-align:center;padding:2rem 1rem;margin-top:2.5rem}
+.yt-banner h3{font-family:Georgia,serif;font-size:1.5rem;margin:.2rem 0 .4rem}
+.yt-banner p{opacity:.85;margin:.2rem 0 1rem}
+.yt-banner a{display:inline-block;background:#c0392b;color:#fff;text-decoration:none;font-weight:700;padding:.7rem 1.4rem;border-radius:999px}
+.yt-banner a:hover{background:#a93226}
 </style>
 </head>
 <body>
@@ -242,6 +252,7 @@ footer{border-top:3px double var(--navy);margin-top:3rem;background:var(--paper-
     <a href="#latest" id="navLatest">Latest</a>
     <a href="#categories" id="navCats">Categories</a>
     <a href="#about" id="navAbout">About</a>
+    <a class="yt-nav" href="https://www.youtube.com/@TheClaimFilesTV" target="_blank" rel="noopener">▶ Watch on YouTube</a>
   </div>
   <label class="searchbox" aria-label="Search articles">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -326,6 +337,7 @@ footer{border-top:3px double var(--navy);margin-top:3rem;background:var(--paper-
       <div>
         <div class="article-body" id="articleBody"></div>
         <div class="next-steps"><span class="stamp green small">Do This</span><h3>What to do next</h3><ol id="nextStepsList"></ol></div>
+        <a class="watch-btn" id="watchBtn" href="https://www.youtube.com/@TheClaimFilesTV" target="_blank" rel="noopener">▶ Watch this story on YouTube</a>
         <button class="next-article" id="nextArticleBtn"><span><small>Next Investigation</small><b id="nextArticleTitle"></b></span><span class="arr">→</span></button>
       </div>
     </div>
@@ -333,10 +345,12 @@ footer{border-top:3px double var(--navy);margin-top:3rem;background:var(--paper-
 
 </main>
 
+<section class="yt-banner"><h3>Prefer Watching? We Are on YouTube Too</h3><p>Every investigation from The Claim Files is also a video — watch, subscribe, and never miss the next one.</p><a href="https://www.youtube.com/@TheClaimFilesTV" target="_blank" rel="noopener">▶ Watch &amp; Subscribe on YouTube</a></section>
+
 <footer><div class="footer-inner">
   <div class="nameplate">The Claim <span class="red">Files</span></div>
   <p class="disclaimer"><strong>Educational disclaimer:</strong> The Claim Files is an educational publication, not financial, legal or medical advice. Insurance rules, deadlines and rights vary by plan and by state — always check your own policy documents and, for decisions that matter, speak with a licensed professional or your state insurance department. Information here explains how the system generally works; it is not a substitute for advice about your specific case.</p>
-  <div class="footer-line">The Claim Files • America's Insurance &amp; Money System — Explained in Plain English • Companion to the YouTube Channel</div>
+  <div class="footer-line">The Claim Files • America's Insurance &amp; Money System — Explained in Plain English • Companion to the YouTube Channel • <a href="https://www.youtube.com/@TheClaimFilesTV" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">YouTube: @TheClaimFilesTV</a></div>
 </div></footer>
 
 <script>
@@ -610,6 +624,8 @@ function openArticle(id){
   document.getElementById("readerDek").textContent = a.dek;
   document.getElementById("readerReadTime").textContent = a.read + " • The Claim Files";
   document.getElementById("readerMeta").textContent = a.cat;
+  var VIDEOS={"denials":"https://youtu.be/S-FnwC6RZos","deductible":"https://youtu.be/PAslXZZIdBc","prior-auth":"https://youtu.be/VsRpofTlGYw","appeal":"https://youtu.be/7HRVqCAOwAQ","medicare":"https://youtu.be/vJkPLoyWQ-4","pbm":"https://youtu.be/eDO12fSpEwE","homeowners":"https://youtu.be/DuqK00Sozgw"};
+  var wb=document.getElementById("watchBtn"); if(wb){ wb.href = VIDEOS[a.id] || "https://www.youtube.com/@TheClaimFilesTV"; }
   var img = document.getElementById("readerImg"); img.src = a.img; img.alt = a.alt;
   document.getElementById("readerStamp").textContent = a.stamp;
   var kf = document.getElementById("keyFactsList"); kf.innerHTML = "";
